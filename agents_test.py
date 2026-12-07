@@ -4,10 +4,9 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
-from tavily import TavilyClient
+from langchain_tavily import TavilySearch
 
 load_dotenv()  # Load environment variables from .env file
-tavily_client = TavilyClient()  # Initialize Tavily client
 
 
 @tool
@@ -23,7 +22,7 @@ def search(query: str) -> str:
     return tavily_client.search(query=query) 
 
 llm = ChatOpenAI(temperature=0, model="gpt-5.5")
-tools = [search]
+tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools)
 
 def main():
