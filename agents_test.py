@@ -7,6 +7,8 @@ from langchain_openai import ChatOpenAI
 from tavily import TavilyClient
 
 load_dotenv()  # Load environment variables from .env file
+tavily_client = TavilyClient()  # Initialize Tavily client
+
 
 @tool
 def search(query: str) -> str:
@@ -18,7 +20,7 @@ def search(query: str) -> str:
         The search result    
     """
     print(f"Searching for: {query}")
-    return "Tokyo weather is sunny"
+    return tavily_client.search(query=query) 
 
 llm = ChatOpenAI(temperature=0, model="gpt-5.5")
 tools = [search]
@@ -27,7 +29,7 @@ agent = create_agent(model=llm, tools=tools)
 def main():
     print("Hello from langchain-prj1!")
 
-    result = agent.invoke({'messages':[HumanMessage(content="What is the weather in Tokyo?")]})
+    result = agent.invoke({'messages':[HumanMessage(content="search 3 jobs postings for an ai engineer using langchain in the bay area on linkedin and list their details")]})
     print(result)
 
 if __name__ == "__main__":
